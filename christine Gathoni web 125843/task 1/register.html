@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Register</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
+    <script src="register.js" defer></script>
+</head> 
+<body>      
+    <header>
+        <img src="logo.png" alt="College Logo" class="logo">
+        <h1>CampusConnect</h1>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="register.html">Register</a></li>
+        </ul>
+    </nav>
+
+    <section class="registration-form">
+        <h2>Event Registration</h2>
+        <form id="regForm">
+            <label for="admissionNumber">Student Admission Number:</label>
+            <input type="text" id="admissionNumber" name="admissionNumber" required>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="eventSelection">Event Selection:</label>
+            <select id="eventSelection" name="eventSelection" required>
+                <option value="">Select an event</option>
+                <option value="cultural_week">Cultural Week</option>
+                <option value="sports_day">Sports Day</option>
+                <option value="students_election">Students' Election</option>
+                <option value="tree_planting_day">Tree Planting Day</option>
+            </select>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+
+            <button type="submit">Submit</button>
+        </form>
+        <div id="successMessage" style="display: none; color: rgb(71, 47, 207); margin-top: 20px;">
+            Registration successful! Thank you for signing up.
+        </div>
+    </section>  
+    <script>
+        $(document).ready(function() {
+            $('#regForm').on('submit', function(event) {
+                event.preventDefault();
+                $('#successMessage').fadeIn();
+            });
+        });
+
+    </script>
+
+    <footer>
+        <p>&copy; 2024 CampusConnect. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="fb.png" alt="Facebook"></a>
+            <a href="#"><img src="twitter.png" alt="Twitter"></a>
+            <a href="#"><img src="ig.png" alt="Instagram"></a>
+        </div>  
+    </footer>                 
+</html>
